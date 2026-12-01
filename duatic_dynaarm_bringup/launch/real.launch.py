@@ -21,7 +21,6 @@
 # NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
-import xacro
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
@@ -38,6 +37,7 @@ from launch_ros.substitutions import FindPackageShare
 from launch_ros.actions import Node, PushRosNamespace
 
 from duatic_control import extend_controller_config
+from duatic_helpers import process_robot_description
 
 
 def launch_setup(context, *args, **kwargs):
@@ -45,10 +45,10 @@ def launch_setup(context, *args, **kwargs):
     pkg_duatic_control = FindPackageShare("duatic_control")
 
     # Process URDF file
-    doc = xacro.parse(open(LaunchConfiguration("urdf_file_path").perform(context)))
     tf_prefix = LaunchConfiguration("tf_prefix").perform(context)
-    xacro.process_doc(
-        doc,
+    robot_description = process_robot_description(
+        urdf_file_path=LaunchConfiguration("urdf_file_path").perform(context),
+        srdf_file_path=LaunchConfiguration("srdf_file_path").perform(context),
         mappings={
             "namespace": LaunchConfiguration("namespace").perform(context),
             "mode": "real",
@@ -77,7 +77,7 @@ def launch_setup(context, *args, **kwargs):
                 package="robot_state_publisher",
                 executable="robot_state_publisher",
                 output="screen",
-                parameters=[{"robot_description": doc.toxml()}],
+                parameters=[{"robot_description": robot_description}],
                 remappings=[("/tf", "tf"), ("/tf_static", "tf_static")],
                 condition=UnlessCondition(LaunchConfiguration("start_as_subcomponent")),
             ),
@@ -120,6 +120,19 @@ def launch_setup(context, *args, **kwargs):
                 parameters=[{"emergency_stop_button": 9}],  # Change button index here
                 condition=UnlessCondition(LaunchConfiguration("start_as_subcomponent")),
             ),
+            # Failure snapshot
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(
+                    PathJoinSubstitution(
+                        [
+                            FindPackageShare("duatic_monitoring"),
+                            "launch",
+                            "failure_snapshot.launch.py",
+                        ]
+                    )
+                ),
+                condition=UnlessCondition(LaunchConfiguration("start_as_subcomponent")),
+            ),
         ]
     )
 
@@ -143,6 +156,11 @@ def generate_launch_description():
         DeclareLaunchArgument(
             name="urdf_file_path",
             description="Path to the robot URDF file",
+        ),
+        DeclareLaunchArgument(
+            "srdf_file_path",
+            default_value="",
+            description="(Optional) Path to the robot SRDF file",
         ),
         DeclareLaunchArgument(
             "extra_controllers_yaml",
