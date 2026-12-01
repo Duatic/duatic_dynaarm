@@ -56,8 +56,8 @@ def launch_setup(context, *args, **kwargs):
         raise RuntimeError(f"Unknown simulator: {simulator}")
 
     controllers_config = extend_controller_config(
-        LaunchConfiguration("controllers_config").perform(context),
-        LaunchConfiguration("extend_controllers_config").perform(context),
+        get_package_share_directory("duatic_dynaarm_bringup") + "/config/controllers.yaml",
+        LaunchConfiguration("extra_controllers_yaml").perform(context),
     )
 
     # Process URDF file
@@ -167,15 +167,9 @@ def generate_launch_description():
             description="Path to the robot URDF file",
         ),
         DeclareLaunchArgument(
-            "controllers_config",
-            default_value=get_package_share_directory("duatic_dynaarm_bringup")
-            + "/config/controllers.yaml",
-            description="Path to the controllers config file",
-        ),
-        DeclareLaunchArgument(
-            "extend_controllers_config",
+            "extra_controllers_yaml",
             default_value="",
-            description="Path to a file that only adds new controllers to controllers_config",
+            description="Path to a file that only adds new controllers to the bringup's base controllers",
         ),
         DeclareLaunchArgument(
             "start_as_subcomponent",

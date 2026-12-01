@@ -59,7 +59,7 @@ def launch_setup(context, *args, **kwargs):
             "namespace": LaunchConfiguration("namespace"),
             "ethercat_bus": LaunchConfiguration("ethercat_bus"),
             "urdf_file_path": pkg_dynaarm_single_arm_example_description,
-            "extend_controllers_config": LaunchConfiguration("extend_controllers_config"),
+            "extra_controllers_yaml": LaunchConfiguration("extra_controllers_yaml"),
             "version": LaunchConfiguration("version"),
         }.items(),
     )
@@ -107,7 +107,7 @@ def generate_launch_description():
             description="The ethercat bus id or name of the robot.",
         ),
         DeclareLaunchArgument(
-            "extend_controllers_config",
+            "extra_controllers_yaml",
             default_value="",
             description="Path to a file that only adds new controllers to the bringup's base controllers",
         ),

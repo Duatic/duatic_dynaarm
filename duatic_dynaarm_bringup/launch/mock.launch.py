@@ -60,8 +60,8 @@ def launch_setup(context, *args, **kwargs):
     )
 
     controllers_config = extend_controller_config(
-        LaunchConfiguration("controllers_config").perform(context),
-        LaunchConfiguration("extend_controllers_config").perform(context),
+        get_package_share_directory("duatic_dynaarm_bringup") + "/config/controllers.yaml",
+        LaunchConfiguration("extra_controllers_yaml").perform(context),
     )
 
     group_action = GroupAction(
@@ -145,15 +145,9 @@ def generate_launch_description():
             description="Whether the dynaarm is started as a subcomponent",
         ),
         DeclareLaunchArgument(
-            "controllers_config",
-            default_value=get_package_share_directory("duatic_dynaarm_bringup")
-            + "/config/controllers.yaml",
-            description="Path to the controllers config file",
-        ),
-        DeclareLaunchArgument(
-            "extend_controllers_config",
+            "extra_controllers_yaml",
             default_value="",
-            description="Path to a file that only adds new controllers to controllers_config",
+            description="Path to a file that only adds new controllers to the bringup's base controllers",
         ),
         DeclareLaunchArgument(
             name="namespace",

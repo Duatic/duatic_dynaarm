@@ -57,7 +57,7 @@ def launch_setup(context, *args, **kwargs):
         launch_arguments={
             "namespace": LaunchConfiguration("namespace"),
             "urdf_file_path": pkg_dynaarm_single_arm_example_description,
-            "extend_controllers_config": LaunchConfiguration("extend_controllers_config"),
+            "extra_controllers_yaml": LaunchConfiguration("extra_controllers_yaml"),
             "version": LaunchConfiguration("version"),
         }.items(),
     )
@@ -97,7 +97,7 @@ def generate_launch_description():
             default_value="",
         ),
         DeclareLaunchArgument(
-            "extend_controllers_config",
+            "extra_controllers_yaml",
             default_value="",
             description="Path to a file that only adds new controllers to the bringup's base controllers",
         ),
