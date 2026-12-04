@@ -12,7 +12,7 @@
         type: joint_state_broadcaster/JointStateBroadcaster
         state: active
 
-      virtual_fts:
+      virtual_fts_flange:
         type: duatic_controllers/ForceTorqueBroadcaster
         state: active
 
@@ -21,7 +21,7 @@
         type: duatic_controllers/BrakeReleaseController
         state: inactive
 
-      cartesian_pose_controller:
+      cartesian_pose_controller_flange:
         type: duatic_controllers/CartesianPoseController
         state: inactive
 
@@ -63,7 +63,7 @@
         - wrist_flexion
         - wrist_rotation
 
-  virtual_fts:
+  virtual_fts_flange:
     ros__parameters:
       joints:
         - shoulder_rotation
@@ -86,7 +86,7 @@
         - wrist_flexion
         - wrist_rotation
 
-  cartesian_pose_controller:
+  cartesian_pose_controller_flange:
     ros__parameters:
       base_frame: "base_link"
       target_frame: "flange"
