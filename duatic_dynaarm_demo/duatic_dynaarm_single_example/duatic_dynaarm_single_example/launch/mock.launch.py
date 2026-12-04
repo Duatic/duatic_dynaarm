@@ -22,7 +22,6 @@
 # POSSIBILITY OF SUCH DAMAGE.
 
 
-from ament_index_python import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
@@ -66,7 +65,7 @@ def launch_setup(context, *args, **kwargs):
             "namespace": LaunchConfiguration("namespace"),
             "urdf_file_path": pkg_dynaarm_single_arm_example_description,
             "srdf_file_path": pkg_dynaarm_single_arm_example_srdf,
-            "controllers_config": LaunchConfiguration("controllers_config"),
+            "extra_controllers_yaml": LaunchConfiguration("extra_controllers_yaml"),
             "version": LaunchConfiguration("version"),
         }.items(),
     )
@@ -106,10 +105,9 @@ def generate_launch_description():
             default_value="",
         ),
         DeclareLaunchArgument(
-            "controllers_config",
-            default_value=get_package_share_directory("duatic_dynaarm_single_example")
-            + "/config/controllers.yaml",
-            description="Path to the controllers config file",
+            "extra_controllers_yaml",
+            default_value="",
+            description="Path to a file that only adds new controllers to the bringup's base controllers",
         ),
         DeclareLaunchArgument(
             "start_rviz",
