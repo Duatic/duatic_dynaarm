@@ -21,7 +21,7 @@
 # NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
-"""The UI titles each launch argument with the first sentence of its description."""
+"""Every launch argument description opens with a short title sentence, followed by the details."""
 
 import ast
 import pathlib
@@ -30,7 +30,7 @@ import re
 import pytest
 
 LAUNCH_DIR = pathlib.Path(__file__).resolve().parent.parent / "launch"
-# The files the UI starts a robot with, one per mode.
+# The entry launch files, one per mode.
 ENTRY_FILES = [LAUNCH_DIR / f"{mode}.launch.py" for mode in ("mock", "real", "sim")]
 TITLE_MAX = 60
 
@@ -48,7 +48,7 @@ def declared_arguments(path):
 
 
 def title_of(description):
-    """The first sentence, cut the way the UI cuts it: at a full stop followed by a capital letter."""
+    """The first sentence: everything up to a full stop followed by a capital letter."""
     split = re.match(r"^(.+?)\.\s+(?=[A-Z])", description)
     return split.group(1) if split else description.rstrip(".")
 
