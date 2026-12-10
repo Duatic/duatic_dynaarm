@@ -15,6 +15,8 @@ install(DIRECTORY
 )
 
 if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(test_launch_argument_descriptions test/test_launch_argument_descriptions.py)
 endif()
 
 ament_package()
