@@ -49,3 +49,7 @@ For more detailed information please refer to the DynaArm [documentation](https:
 # Contributing
 
 Please see the [Contributing guide](./CONTRIBUTING.md)
+
+---
+
+EtherCAT® is a registered trademark and patented technology, licensed by Beckhoff Automation GmbH, Germany.
