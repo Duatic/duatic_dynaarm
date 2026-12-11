@@ -133,26 +133,26 @@ def generate_launch_description():
             name="version",
             default_value="corydoras12",
             choices=["baracuda12", "corydoras12"],
-            description="Select the desired version of robot ",
+            description="Robot version. Which DynaArm version to start.",
         ),
         DeclareLaunchArgument(
             name="urdf_file_path",
-            description="Path to the robot URDF file",
+            description="Robot model. Path to the robot URDF file.",
         ),
         DeclareLaunchArgument(
             "srdf_file_path",
             default_value="",
-            description="(Optional) Path to the robot SRDF file",
+            description="Collision pairs. Path to the robot SRDF file; optional.",
         ),
         DeclareLaunchArgument(
             "start_as_subcomponent",
             default_value="false",
-            description="Whether the dynaarm is started as a subcomponent",
+            description="Start inside another launch. Whether the dynaarm is started as a subcomponent.",
         ),
         DeclareLaunchArgument(
             "extra_controllers_yaml",
             default_value="",
-            description="Path to a file that only adds new controllers to the bringup's base controllers",
+            description="Extra controllers. Path to a file that only adds new controllers to the bringup's base controllers.",
         ),
         DeclareLaunchArgument(
             name="namespace",
@@ -163,12 +163,12 @@ def generate_launch_description():
         DeclareLaunchArgument(
             "joint_limits_yaml",
             default_value="",
-            description="Path to the joint limits file; empty for nominal limits",
+            description="Joint limits. Path to the joint limits file; empty for nominal limits.",
         ),
         DeclareLaunchArgument(
             "calibration_yaml",
             default_value="",
-            description="Path to the robot calibration file; empty for nominal structure",
+            description="Calibration. Path to the robot calibration file; empty for nominal structure.",
         ),
     ]
 
