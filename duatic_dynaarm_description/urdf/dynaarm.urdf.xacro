@@ -61,10 +61,10 @@ THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
       <!-- Link: Base plate -->
       <xacro:dynaarm_link link_name="${base_plate}" file_name="${base_plate_mesh}">
         <link_inertia>
-          <xacro:insert_block name="base_inertial" />
+          <xacro:insert_block name="base_plate_inertial" />
         </link_inertia>
         <link_collision_simplified>
-          <xacro:insert_block name="base_collision_simplified" />
+          <xacro:insert_block name="base_plate_collision_simplified" />
         </link_collision_simplified>
       </xacro:dynaarm_link>
 
