@@ -27,3 +27,7 @@ For more information about each example take a look at the [overview](./doc/inde
 # Contributing
 
 Please see the [Contributing guide](./CONTRIBUTING.md)
+
+---
+
+EtherCAT® is a registered trademark and patented technology, licensed by Beckhoff Automation GmbH, Germany.
