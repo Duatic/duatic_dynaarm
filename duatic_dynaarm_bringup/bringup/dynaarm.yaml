@@ -1,0 +1,45 @@
+robot: dynaarm
+default_profile: real
+# The xacro of the description is named by the run
+robot_description:
+  args: {version: corydoras12}
+hosts:
+  # Nothing starts on a manager that runs at another rate than its controllers file gives it
+  controller_manager: {kind: controller_manager, realtime: true, strict_parameters: [update_rate]}
+  state: {kind: container}
+  safety: {kind: process}
+units:
+  robot_state_publisher:
+    component: duatic_orchestrator_descriptions/robot_state_publisher
+    host: state
+    remaps: {/tf: tf, /tf_static: tf_static}
+  e_stop:
+    run: {package: duatic_e_stop, executable: e_stop_node}
+    host: safety
+    node_name: e_stop_node
+    parameters: {emergency_stop_button: 9}
+  brake_release:
+    run: {package: duatic_e_stop, executable: brake_release_node}
+    host: safety
+    node_name: brake_release_node
+  # Off: "enabled: true" here or in a profile starts it
+  rviz:
+    run: {package: rviz2, executable: rviz2}
+    host: safety
+    node_name: rviz2
+    arguments: [-d, {file: duatic_dynaarm_description/config/config.rviz}]
+    remaps: {/tf: tf, /tf_static: tf_static}
+    enabled: false
+controllers: {file: duatic_dynaarm_bringup/config/controllers.yaml, host: controller_manager}
+stages:
+  core: {units: [robot_state_publisher, controllers]}
+  safety: {after: [core], units: [e_stop, brake_release]}
+  tools: {after: [core], units: [rviz], timeout: 30, on_failure: continue}
+profiles:
+  mock:
+    robot_description: {args: {mode: mock}}
+    # Mock hardware runs without real-time scheduling, so it starts where that is not permitted
+    hosts:
+      controller_manager: {realtime: false}
+  real:
+    robot_description: {args: {mode: real, ethercat_bus: enp86s0}}
