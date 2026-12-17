@@ -58,15 +58,12 @@
 
   virtual_fts_flange:
     ros__parameters:
-      joints:
-        - shoulder_rotation
-        - shoulder_flexion
-        - elbow_flexion
-        - forearm_rotation
-        - wrist_flexion
-        - wrist_rotation
-      endeffector_frame: "flange"
-      use_svd_solver: true
+      reference_frame: "base_link"
+      sensor_names:
+        - flange
+      sensors:
+        flange:
+          sensor_frame: "flange"
 
   # Controllers
   brake_release_controller:
