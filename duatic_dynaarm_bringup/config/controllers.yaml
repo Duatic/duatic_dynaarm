@@ -12,7 +12,7 @@
         type: joint_state_broadcaster/JointStateBroadcaster
         state: active
 
-      virtual_fts_flange:
+      virtual_fts:
         type: duatic_controllers/ForceTorqueBroadcaster
         state: active
 
@@ -56,17 +56,14 @@
     ros__parameters:
       use_urdf_to_filter: false
 
-  virtual_fts_flange:
+  virtual_fts:
     ros__parameters:
-      joints:
-        - shoulder_rotation
-        - shoulder_flexion
-        - elbow_flexion
-        - forearm_rotation
-        - wrist_flexion
-        - wrist_rotation
-      endeffector_frame: "flange"
-      use_svd_solver: true
+      reference_frame: "base_link"
+      sensor_names:
+        - flange
+      sensors:
+        flange:
+          sensor_frame: "flange"
 
   # Controllers
   brake_release_controller:
