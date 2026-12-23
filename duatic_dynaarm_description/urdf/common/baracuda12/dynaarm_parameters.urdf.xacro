@@ -124,17 +124,21 @@ THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   <xacro:property name="joint_ee_origin_rpy" value="0.0 0.0 ${pi/2}" />
 
   <!-- Base Robot -->
-  <xacro:property name="base_plate_inertial"/>
+  <xacro:property name="base_plate_inertial">
+    <inertial>
+      <mass value="0.28692269" />
+      <origin xyz="0.01030223 0.01290985 0.00620109" rpy="0 0 0" />
+      <inertia ixx="0.00076644" iyy="0.00070562" izz="0.00142392"
+               ixy="0.00015109" ixz="0.00003965" iyz="0.00004578" />
+    </inertial>
+  </xacro:property>
 
   <xacro:property name="base_inertial">
     <inertial>
-      <mass value="1.94219788" />
-      <origin
-        xyz="0.00243205 0.00250861 0.05299306"
-        rpy="0 0 0" />
-      <inertia ixx="0.00434815" iyy="0.00446542"
-        izz="0.00446174" ixy="0.00028867"
-        ixz="-0.00015925" iyz="-0.00015771" />
+      <mass value="1.63501222" />
+      <origin xyz="-0.00030713 0.00000765 0.05613668" rpy="0 0 0" />
+      <inertia ixx="0.00262596" iyy="0.00262655" izz="0.00272262"
+               ixy="-0.00001006" ixz="0.00001501" iyz="0.00000586" />
     </inertial>
   </xacro:property>
 
