@@ -22,6 +22,11 @@ units:
     run: {package: duatic_e_stop, executable: brake_release_node}
     host: safety
     node_name: brake_release_node
+  gamepad:
+    run: {package: joy, executable: game_controller_node}
+    host: safety
+    node_name: game_controller_node
+    parameters: {autorepeat_rate: 100.0}
   # Off: "enabled: true" here or in a profile starts it
   rviz:
     run: {package: rviz2, executable: rviz2}
@@ -32,8 +37,9 @@ units:
     enabled: false
 controllers: {file: duatic_dynaarm_bringup/config/controllers.yaml, host: controller_manager}
 stages:
-  core: {units: [robot_state_publisher, controllers]}
-  safety: {after: [core], units: [e_stop, brake_release]}
+  # First to start and so last to stop: the e-stop on the gamepad needs these nodes
+  safety: {units: [gamepad, e_stop, brake_release]}
+  core: {after: [safety], units: [robot_state_publisher, controllers]}
   tools: {after: [core], units: [rviz], timeout: 30, on_failure: continue}
 profiles:
   mock:
