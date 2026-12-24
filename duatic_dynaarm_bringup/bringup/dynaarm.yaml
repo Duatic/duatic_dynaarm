@@ -1,5 +1,4 @@
 robot: dynaarm
-default_profile: real
 # The xacro of the description is named by the run
 robot_description:
   args: {version: corydoras12}
