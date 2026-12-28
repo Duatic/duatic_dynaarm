@@ -30,7 +30,7 @@ from launch.actions import (
 
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
+from launch.substitutions import EqualsSubstitution, LaunchConfiguration, PathJoinSubstitution
 
 from launch_ros.substitutions import FindPackageShare
 from launch_ros.actions import Node
@@ -96,9 +96,7 @@ def launch_setup(context, *args, **kwargs):
             "world": LaunchConfiguration("world"),
             "headless": LaunchConfiguration("headless"),
         }.items(),
-        condition=IfCondition(
-            PythonExpression(["'", LaunchConfiguration("simulator"), "' == 'gazebo'"])
-        ),
+        condition=IfCondition(EqualsSubstitution(LaunchConfiguration("simulator"), "gazebo")),
     )
 
     # Gamepad input
