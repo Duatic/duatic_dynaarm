@@ -48,3 +48,62 @@ profiles:
       controller_manager: {realtime: false}
   real:
     robot_description: {args: {mode: real, ethercat_bus: enp86s0}}
+  # Gazebo, with the controller manager of gz_ros2_control; the world stays paused until the arm is held
+  sim:
+    use_sim_time: true
+    robot_description:
+      args: {mode: sim, controller_manager_yaml: {file: duatic_dynaarm_bringup/config/controllers.yaml}}
+    hosts:
+      # The Gazebo server brings it up once the arm is spawned, and reads its settings from the description
+      controller_manager: {provided_by: gazebo, realtime: null, strict_parameters: null}
+      simulation: {kind: process}
+    # The simulated arm has no brakes and no drive status, so these cannot start
+    controllers: {leave_out: [brake_release_controller, duadrive_status_broadcaster]}
+    units:
+      gazebo:
+        run: {package: duatic_gazebo, executable: gz_server.py}
+        host: simulation
+        node_name: gazebo
+        arguments: [duatic_empty]
+      # Off by default: needs the gz command; "--enable gazebo_gui" opens it for one run
+      gazebo_gui:
+        run: {package: duatic_gazebo, executable: gz_gui.py}
+        host: simulation
+        node_name: gazebo_gui
+        enabled: false
+      clock_bridge:
+        run: {package: ros_gz_bridge, executable: parameter_bridge}
+        host: simulation
+        node_name: clock_bridge
+        arguments: ["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"]
+      pause:
+        run: {package: duatic_gazebo, executable: simulation_state.py}
+        host: simulation
+        node_name: pause_simulation
+        arguments: [paused, --server, gazebo]
+        once: true
+      spawn:
+        run: {package: ros_gz_sim, executable: create}
+        host: simulation
+        node_name: create
+        arguments: [-name, dynaarm, -x, "0.0", -y, "0.0", -z, "0.0", -Y, "0.0", -topic, robot_description]
+        once: true
+      # Lets physics run once the hardware holds the joints, before the controllers can claim them
+      play:
+        run: {package: duatic_gazebo, executable: simulation_state.py}
+        host: simulation
+        node_name: play_simulation
+        arguments: [playing, --server, gazebo, --wait-hardware]
+        once: true
+    stages:
+      simulation: {after: [safety], units: [gazebo, gazebo_gui, clock_bridge], timeout: 60}
+      paused: {after: [simulation], units: [pause], timeout: 30}
+      core: {after: [paused], units: [robot_state_publisher], timeout: 60}
+      model: {after: [core], units: [spawn], timeout: 60}
+      control: {after: [model], units: [play, controllers], timeout: 120}
+  # Isaac Sim, started on its own, with the arm's hardware on its topics
+  isaac:
+    use_sim_time: true
+    robot_description: {args: {mode: isaac}}
+    hosts:
+      controller_manager: {realtime: false}
