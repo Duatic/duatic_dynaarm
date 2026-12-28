@@ -9,6 +9,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 
 install(DIRECTORY
+  bringup
   config
   launch
   DESTINATION share/${PROJECT_NAME}/
