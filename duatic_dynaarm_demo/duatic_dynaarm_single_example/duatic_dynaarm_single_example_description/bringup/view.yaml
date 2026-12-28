@@ -1,0 +1,31 @@
+# Shows the example's description: "--disable joint_state_publisher_gui --enable joint_state_publisher" runs it
+# without the sliders, "--disable rviz" without RViz, "--arg version=baracuda12" picks the other version
+robot: dynaarm
+robot_description:
+  xacro: duatic_dynaarm_single_example_description/urdf/dynaarm_single_example.urdf.xacro
+  srdf: duatic_dynaarm_single_example_description/srdf/dynaarm_single_example.srdf.xacro
+  args: {version: corydoras12}
+hosts:
+  state: {kind: container}
+  tools: {kind: process}
+units:
+  robot_state_publisher:
+    component: duatic_orchestrator_descriptions/robot_state_publisher
+    host: state
+  joint_state_publisher_gui:
+    run: {package: joint_state_publisher_gui, executable: joint_state_publisher_gui}
+    host: tools
+    node_name: joint_state_publisher_gui
+  joint_state_publisher:
+    run: {package: joint_state_publisher, executable: joint_state_publisher}
+    host: tools
+    node_name: joint_state_publisher
+    enabled: false
+  rviz:
+    run: {package: rviz2, executable: rviz2}
+    host: tools
+    node_name: rviz2
+    arguments: [-d, {file: duatic_dynaarm_description/config/config.rviz}]
+stages:
+  description: {units: [robot_state_publisher]}
+  tools: {after: [description], units: [joint_state_publisher_gui, joint_state_publisher, rviz]}
